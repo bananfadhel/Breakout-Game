@@ -3,10 +3,14 @@ package com.zetcode;
 import java.awt.Point;
 import java.awt.Rectangle;
 
+// Strategy - Context: the ball does not know how to bounce off the paddle,
+// it asks its BounceStrategy
 public class Ball extends Sprite {
 
     private int xdir;
     private int ydir;
+    // how the ball bounces off the paddle (the classic rule is the default)
+    private BounceStrategy bounceStrategy = new ZoneBounceStrategy();
 
     public Ball() {
 
@@ -63,6 +67,18 @@ public class Ball extends Sprite {
     int getYDir() {
 
         return ydir;
+    }
+
+    // the player can change how the ball bounces off the paddle
+    void setBounceStrategy(BounceStrategy bounceStrategy) {
+
+        this.bounceStrategy = bounceStrategy;
+    }
+
+    // the ball touched the paddle, so the strategy decides the new direction
+    void bounceOffPaddle(Paddle paddle) {
+
+        bounceStrategy.bounce(this, paddle);
     }
 
     // bounce the ball off a brick, depending on which side it touched

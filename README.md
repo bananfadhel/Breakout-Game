@@ -17,7 +17,23 @@ Original game by Jan Bodnar: https://github.com/janbodnar/Java-Breakout-Game (BS
 ## Progress
 - [x] Stage 1 – Creational: Factory Method + Builder
 - [x] Stage 2 – Structural: Composite + Flyweight
-- [ ] Stage 3 – Behavioral
+- [x] Stage 3 – Behavioral: State + Strategy
+
+## Stage 3 – What we did
+
+### State (the game screens)
+Before, `Board` used the flags `inMenu` and `inGame` and had if / else chains in `paintComponent()` and in the key handler to decide what to draw and which keys to accept.
+Now every screen is a class that implements `GameState`: `MenuState`, `PlayingState` and `GameOverState`.
+`Board` (the context) only keeps the current `state` and calls `state.draw(...)`, `state.update()` and `state.keyPressed(...)`.
+Each state decides the next one, for example `PlayingState` → `GameOverState` when the ball is lost.
+
+### Strategy (the paddle rebound)
+Before, the 5-zone rebound rule was written inside `Board.checkCollision()`.
+Now `Ball` keeps a `BounceStrategy` and calls `bounceStrategy.bounce(ball, paddle)`.
+- `ZoneBounceStrategy` → the original 5-zone rule (Classic level, same behaviour as before)
+- `ReflectBounceStrategy` → the paddle is a mirror, the ball always goes up (Hard level)
+
+`MenuState` chooses the strategy together with the level builder. To get the old Hard level back, use `ZoneBounceStrategy` for key 2 in `MenuState`.
 
 ## Stage 2 – What we did
 
